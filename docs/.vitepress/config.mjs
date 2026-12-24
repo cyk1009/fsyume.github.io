@@ -37,7 +37,7 @@ const scanPosts = () => {
         walk(join(dir, entry.name), `${r}/`)
       } else if (entry.name.endsWith('.md') && entry.name !== 'index.md') {
         const raw = readFileSync(join(dir, entry.name), 'utf8')
-        const fm = raw.match(/^---\n([\s\S]*?)\n---/)
+        const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
         if (!fm) continue
         const date = fm[1].match(/^date:\s*([\d-]+)/m)?.[1]
         const updated = fm[1].match(/^updated:\s*([\d-]+)/m)?.[1]
@@ -48,7 +48,7 @@ const scanPosts = () => {
           date,
           updated,
           title,
-          link: `/${r.replace(/\.md$/, '')}`,
+          link: `/${r.replace(/\.md$/, '.html')}`,
           category: CATS[r.split('/')[0]] || r.split('/')[0]
         })
       }

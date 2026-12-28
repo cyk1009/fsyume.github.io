@@ -1,6 +1,6 @@
 ---
 date: 2020-12-12
-updated: 2020-12-12
+updated: 2026-12-28
 ---
 # Docker
 ## Docker安装
@@ -74,9 +74,9 @@ sudo systemctl start docker
 sudo docker run hello-world
 ```
 
-# Docker常用命令
+## Docker常用命令
 
-## 帮助命令
+### 帮助命令
 
 ```shell
 docker version #docker版本信息
@@ -86,7 +86,7 @@ docker 命令 --help #万能命令
 
 docker官方参考文档：https://docs.docker.com/reference/
 
-## 镜像命令
+### 镜像命令
 
 **docker images**查看所有本地主机上的镜像
 
@@ -143,7 +143,7 @@ docker pull mysql:5.7
 
 **docker rmi**删除镜像
 
-## 容器命令
+### 容器命令
 
 > 说明：有了镜像才能创建容器
 
@@ -206,7 +206,7 @@ docker stop 容器id	#停止当前正在运行的容器
 docker kill 容器id	#停止当前正在运行的容器
 ```
 
-## 常用其他命令
+### 常用其他命令
 
 **后台启动容器**
 

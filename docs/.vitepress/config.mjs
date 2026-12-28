@@ -71,16 +71,16 @@ const postsVirtualPlugin = () => ({
     return id === 'virtual:posts' ? '\0virtual:posts' : null
   },
   load(id) {
-    if (id === '\0virtual:posts') return `export default ${JSON.stringify(posts)}`
+    if (id === '\0virtual:posts') return `export default ${JSON.stringify(scanPosts())}`
     return null
   },
-  configureServer(server) {
-    // dev 下改动任何 md（新文章/改日期）时让虚拟模块失效重新生成
-    server.watcher.on('all', (_event, file) => {
-      if (!file.endsWith('.md')) return
-      const mod = server.moduleGraph.getModuleById('\0virtual:posts')
-      if (mod) server.moduleGraph.invalidateModule(mod)
-    })
+  hotUpdate({ file, modules }) {
+    // dev 下改动 md 时让时间线模块失效并重新生成
+    if (this.environment.name !== 'client' || !file.endsWith('.md')) return
+    const mod = this.environment.moduleGraph.getModuleById('\0virtual:posts')
+    if (!mod) return
+    this.environment.moduleGraph.invalidateModule(mod)
+    return modules.includes(mod) ? modules : [...modules, mod]
   }
 })
 

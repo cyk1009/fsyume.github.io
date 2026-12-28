@@ -1,4 +1,9 @@
 {
+  "name": "fsyume.github.io",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "devDependencies": {
     "vitepress": "2.0.0-alpha.20"
   },
